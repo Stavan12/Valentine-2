@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: #ffe6f0;
+  text-align: center;
+}
+
+h1 {
+  z-index: 2;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 2;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+}
+
+#no {
+  position: absolute;
+  background: #ccc;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { bottom: -20px; opacity: 1; }
+  to { bottom: 110%; opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.confetti div {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4d88;
+  animation: confettiFall 3s ease-in infinite;
+  border-radius: 50%;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Centered paragraph */
+.center-text {
+  max-width: 750px;
+  font-size: 20px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+/* Image container */
+.pic-container {
+  display: flex;
+  gap: 20px;
+  margin-top: 25px;
+  justify-content: center;
+}
+
+/* Image animation */
+.pic-container img {
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  transform: scale(0);
+  animation: popIn 1.2s ease-out forwards;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.pic-container img:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Will you be my Valentine? 💖</h1>
+<button id="yes" onclick="yes()">Yes</button>
+<button id="no" onmouseover="move()">No</button>
+
+<!-- Pop sound -->
+<audio id="pop" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<!-- Valentine song from Google Drive -->
+<audio id="valentineSong" src="https://drive.google.com/uc?export=download&id=1yonTqCRHj9In8jAIJ5NsD8bV9yVgbhCF" preload="auto"></audio>
+
+<script>
+// Ask for name
+let userName = prompt("What's your name?") || "My Love";
+
+// Confetti
+function showConfetti() {
+  const confettiArea = document.createElement("div");
+  confettiArea.classList.add("confetti");
+  document.body.appendChild(confettiArea);
+
+  for (let i = 0; i < 100; i++) {
+    const piece = document.createElement("div");
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    piece.style.animationDelay = Math.random() * 3 + "s";
+    confettiArea.appendChild(piece);
+  }
+
+  setTimeout(() => confettiArea.remove(), 3000);
+}
+
+// YES button
+function yes() {
+  document.getElementById("pop").play();
+  document.getElementById("valentineSong").play();
+  showConfetti();
+
+  const yesContent = `
+    <h1>🌹 I knew you would say yes, ${userName}! 🌹</h1>
+    <p class="center-text">
+      Every moment with you is a dream come true.
+      Your smile lights up my world, and your love fills me
+      with more joy than I ever thought possible.
+      I am so incredibly lucky to have you in my life.
+      Forever and always, I choose you. 💘
+    </p>
+    <div class="pic-container">
+      <img src="./IMG_0643.JPG" alt="Us 💕">
+      <img src="./IMG_0644.JPG" alt="My Valentine 💖">
+    </div>
+  `;
+
+  document.querySelector("h1").remove();
+  document.getElementById("yes").remove();
+  document.getElementById("no").remove();
+  document.body.insertAdjacentHTML("beforeend", yesContent);
+
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+}
+
+// NO button movement
+let size = 1;
+function move() {
+  size -= 0.05;
+  no.style.transform = `scale(${size})`;
+  no.style.left = Math.random() * (innerWidth - 100) + "px";
+  no.style.top = Math.random() * (innerHeight - 50) + "px";
+}
+
+// Floating hearts
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = 3 + Math.random() * 3 + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}, 400);
+</script>
+
+</body>
+</html>
